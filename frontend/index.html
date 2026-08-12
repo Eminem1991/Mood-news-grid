@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News Mood — новости в разном настроении</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>News Mood</h1>
+    <p class="subtitle">Реальные новости, переписанные под настроение. Факты — без изменений.</p>
+
+    <div class="mood-switcher" id="mood-switcher">
+      <span class="mood-label">Настроение:</span>
+      <!-- кнопки настроения подставляются из /api/moods -->
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="news-grid">
+      <p class="loading">Загрузка новостей…</p>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">×</button>
+      <h2 id="modal-title"></h2>
+      <div class="modal-meta">
+        <span id="modal-source"></span>
+        ·
+        <a id="modal-link" href="#" target="_blank" rel="noopener">Открыть источник</a>
+        ·
+        <span id="modal-date"></span>
+      </div>
+
+      <div class="modal-columns">
+        <div class="modal-column">
+          <h3>Оригинал</h3>
+          <p id="modal-original"></p>
+        </div>
+        <div class="modal-column">
+          <h3>
+            Переписано: <span id="modal-mood-name"></span>
+          </h3>
+          <div id="modal-rewrite-status" class="rewrite-status"></div>
+          <p id="modal-rewritten"></p>
+          <div id="modal-facts-warning" class="facts-warning hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
